@@ -10,7 +10,7 @@ import packet
 
 REASONS = {"hop-limit": "hop limit ran out", "no-route": "no route to that address",
            "not-neighbor": "not a neighbor", "loss": "lost on purpose (simulated loss)",
-           "bad-packet": "not a valid packet"}
+           "bad-packet": "not a valid packet", "forced": "dropped on purpose (one-time test drop)"}
 
 
 class Node:
@@ -20,6 +20,10 @@ class Node:
         self.port_to_name = {p: n for n, p in ports.items()}
         self.neighbors = {nb: ("127.0.0.1", ports[nb]) for nb in cfg["nodes"][name]["neighbors"]}
         self.links = {l["to"]: l for l in cfg.get("links", []) if l["from"] == name}
+        # One-time test drops: {"type": "DATA", "id": 5} in a link's "drop_once" list
+        # drops the first matching packet on that link, then never again.
+        self.forced = {(l["to"], d["type"], d["id"]) for l in self.links.values()
+                       for d in l.get("drop_once", [])}
         self.rng = random.Random(f"{cfg.get('seed', 0)}-{name}-{run}")
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self.sock.bind(("127.0.0.1", ports[name]))
@@ -38,16 +42,24 @@ class Node:
                  "forward": f"passed {what} on to {other}, hops left {p.get('hop')}",
                  "receive": f"got {what} from {other}",
                  "timeout": f"TIMEOUT: no reply to #{p.get('id')}",
+                 "retransmit": f"RESEND {what} to {other}",
+                 "deliver": f"DELIVERED {what} to the application",
+                 "duplicate": f"DUPLICATE {what}, not delivered again, ACK sent again",
+                 "fail": f"FAILED: gave up on #{p.get('id')} after {reason}",
                  "drop": f"DROPPED {what}: {REASONS.get(reason, reason)}"}
         with self.lock:
             print(f"  {self.name} {words[event]}", flush=True)
             self.logfile.write(line.strip() + "\n")
             self.logfile.flush()
 
-    def send(self, pkt, next_hop):
+    def send(self, pkt, next_hop, event=None):
         if next_hop not in self.neighbors:
             return self.log("drop", pkt, next_hop, "not-neighbor")
         link = self.links.get(next_hop, {})
+        key = (next_hop, pkt["type"], pkt["id"])
+        if key in self.forced:
+            self.forced.discard(key)
+            return self.log("drop", pkt, next_hop, "forced")
         if self.rng.random() < link.get("loss", 0):
             return self.log("drop", pkt, next_hop, "loss")
         data, addr = packet.encode(pkt), self.neighbors[next_hop]
@@ -56,7 +68,7 @@ class Node:
             threading.Timer(delay, self.sock.sendto, (data, addr)).start()  # doesn't block
         else:
             self.sock.sendto(data, addr)
-        self.log("send" if pkt["src"] == self.name else "forward", pkt, next_hop)
+        self.log(event or ("send" if pkt["src"] == self.name else "forward"), pkt, next_hop)
 
     def receive(self, timeout=None):
         """Return the next valid packet from a neighbor, or None after `timeout` seconds."""

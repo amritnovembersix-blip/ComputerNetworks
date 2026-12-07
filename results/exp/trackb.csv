@@ -1,0 +1,13 @@
+mode,loss,rep,seed,run,messages,unique_delivered,delivered_ratio,complete_in_order,transmissions,retransmissions,time_to_last_delivery_s,status,injected_loss_drops
+best,0.0,1,101,tb_best_l0_r1,100,100,1.0,True,100,0,0.535,SENT,0
+best,0.0,2,202,tb_best_l0_r2,100,100,1.0,True,100,0,0.535,SENT,0
+best,0.0,3,303,tb_best_l0_r3,100,100,1.0,True,100,0,0.534,SENT,0
+saw,0.0,1,101,tb_saw_l0_r1,100,100,1.0,True,100,0,4.69,DONE,0
+saw,0.0,2,202,tb_saw_l0_r2,100,100,1.0,True,100,0,4.689,DONE,0
+saw,0.0,3,303,tb_saw_l0_r3,100,100,1.0,True,100,0,4.668,DONE,0
+best,0.05,1,101,tb_best_l5_r1,100,94,0.94,False,100,0,0.533,SENT,13
+best,0.05,2,202,tb_best_l5_r2,100,93,0.93,False,100,0,0.534,SENT,12
+best,0.05,3,303,tb_best_l5_r3,100,97,0.97,False,100,0,0.534,SENT,8
+saw,0.05,1,101,tb_saw_l5_r1,100,100,1.0,True,117,17,13.198,DONE,17
+saw,0.05,2,202,tb_saw_l5_r2,100,100,1.0,True,110,10,9.678,DONE,10
+saw,0.05,3,303,tb_saw_l5_r3,100,100,1.0,True,114,14,11.167,DONE,14

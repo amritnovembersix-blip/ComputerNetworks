@@ -96,7 +96,8 @@ out = probe("H1", "configs/upper_loss5.json", "H2", "t5", count=40, timeout=0.5)
 run_network.stop(procs)
 text = logs("t5")
 line = [l for l in out.splitlines() if "probes answered" in l][0]
+rtt = float(line.split("RTT mean ")[1].split(" ms")[0])   # 20 ms each way -> at least 40 ms
 check("5 injected loss and delay show up in logs and RTT",
-      "loss" in text and "timeouts" in line and "RTT mean 4" in line, line)
+      "loss" in text and "timeouts" in line and 40 <= rtt < 100, line)
 
 print(f"\n{sum(ok for _, ok in results)}/{len(results)} checks passed")

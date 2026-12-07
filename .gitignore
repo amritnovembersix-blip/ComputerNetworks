@@ -2,3 +2,6 @@
 .idea/
 received/
 __pycache__/
+logs/
+results/*
+!results/exp/

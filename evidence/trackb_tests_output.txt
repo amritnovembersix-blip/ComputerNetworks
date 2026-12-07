@@ -1,0 +1,7 @@
+PASS  1 no loss: 20/20 delivered once, in order, no resends  (delivered 20, resends 0)
+PASS  1b receiver stops by itself after its linger
+PASS  2 dropped DATA #5 is resent and delivered once  (delivered 20, resends 1)
+PASS  3 dropped final ACK #20: sender resends #20, receiver re-ACKs the duplicate, both finish  (delivered 20, resends 1, receiver exit 0)
+PASS  4 unreachable destination: FAILED after the retry limit, in bounded time  (8 resends, gave up after 4.6 s (limit 6.5 s))
+
+5/5 checks passed

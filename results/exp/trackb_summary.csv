@@ -1,0 +1,5 @@
+mode,loss,runs,delivered_ratio_mean,delivered_ratio_sd,delivered_ratio_min,delivered_ratio_max,retransmissions_mean,retransmissions_sd,retransmissions_min,retransmissions_max,time_to_last_delivery_s_mean,time_to_last_delivery_s_sd,time_to_last_delivery_s_min,time_to_last_delivery_s_max
+best,0.0,3,1.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.5347,0.0006,0.534,0.535
+saw,0.0,3,1.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,4.6823,0.0124,4.668,4.69
+best,0.05,3,0.9467,0.0208,0.93,0.97,0.0,0.0,0.0,0.0,0.5337,0.0006,0.533,0.534
+saw,0.05,3,1.0,0.0,1.0,1.0,13.6667,3.5119,10.0,17.0,11.3477,1.7669,9.678,13.198

@@ -1,0 +1,84 @@
+{
+  "description": "Experiment config: upper path, 0% loss and 10 ms delay each way on the RA-RB link pair, seed 202.",
+  "seed": 202,
+  "nodes": {
+    "H1": {
+      "kind": "host",
+      "port": 10001,
+      "neighbors": [
+        "RA"
+      ]
+    },
+    "H2": {
+      "kind": "host",
+      "port": 10002,
+      "neighbors": [
+        "RD"
+      ]
+    },
+    "RA": {
+      "kind": "router",
+      "port": 10011,
+      "neighbors": [
+        "H1",
+        "RB",
+        "RC"
+      ],
+      "routes": {
+        "H1": "H1",
+        "H2": "RB"
+      }
+    },
+    "RB": {
+      "kind": "router",
+      "port": 10012,
+      "neighbors": [
+        "RA",
+        "RD"
+      ],
+      "routes": {
+        "H1": "RA",
+        "H2": "RD"
+      }
+    },
+    "RC": {
+      "kind": "router",
+      "port": 10013,
+      "neighbors": [
+        "RA",
+        "RD"
+      ],
+      "routes": {
+        "H1": "RA",
+        "H2": "RD"
+      }
+    },
+    "RD": {
+      "kind": "router",
+      "port": 10014,
+      "neighbors": [
+        "RB",
+        "RC",
+        "H2"
+      ],
+      "routes": {
+        "H1": "RB",
+        "H2": "H2"
+      }
+    }
+  },
+  "links": [
+    {
+      "from": "RA",
+      "to": "RB",
+      "loss": 0.0,
+      "delay_ms": 10
+    },
+    {
+      "from": "RB",
+      "to": "RA",
+      "loss": 0.0,
+      "delay_ms": 10
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "mode": "saw",
+  "count": 100,
+  "acked": 100,
+  "transmissions": 110,
+  "retransmissions": 10,
+  "elapsed_s": 9.7038,
+  "status": "DONE",
+  "start_monotonic": 291.1213
+}

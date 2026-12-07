@@ -1,0 +1,5 @@
+delay_ms,loss,runs,success_ratio_mean,success_ratio_sd,success_ratio_min,success_ratio_max,timeouts_mean,timeouts_sd,timeouts_min,timeouts_max,rtt_mean_ms_mean,rtt_mean_ms_sd,rtt_mean_ms_min,rtt_mean_ms_max
+10,0.0,3,1.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,22.5393,0.4854,22.234,23.099
+10,0.05,3,0.9167,0.0577,0.85,0.95,1.6667,1.1547,1.0,3.0,22.4187,0.1573,22.304,22.598
+40,0.0,3,1.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,82.6433,0.0763,82.574,82.725
+40,0.05,3,0.9333,0.0577,0.9,1.0,1.3333,1.1547,0.0,2.0,82.4363,0.098,82.371,82.549

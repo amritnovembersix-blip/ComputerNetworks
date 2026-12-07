@@ -1,0 +1,9 @@
+{
+  "mode": "best",
+  "count": 100,
+  "transmissions": 100,
+  "retransmissions": 0,
+  "send_time_s": 0.5183,
+  "status": "SENT",
+  "start_monotonic": 272.2466
+}

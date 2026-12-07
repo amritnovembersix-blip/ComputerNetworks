@@ -1,0 +1,11 @@
+PASS  1a multihop H1->H2, 20/20 answered
+PASS  1b probe 1 traced through RA, RB, RD
+PASS  1c multihop H2->H1, 20/20 answered
+PASS  2 lower path uses RC and not RB
+PASS  3 loop discarded by hop limit
+PASS  4a unknown destination dropped and logged
+PASS  4b bad packet logged, router keeps running
+PASS  4c missing response ends in a timeout
+PASS  5 injected loss and delay show up in logs and RTT  (H1 -> H2: 34/40 probes answered, 6 timeouts, RTT mean 51.08 ms, min 45.85, max 56.24)
+
+9/9 checks passed
